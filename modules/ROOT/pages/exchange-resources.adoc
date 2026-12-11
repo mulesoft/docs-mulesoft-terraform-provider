@@ -2,7 +2,7 @@
 
 Use Exchange resources to publish, manage, and query assets in Anypoint Exchange as part of your Infrastructure-as-Code pipeline.
 
-== `anypoint_exchange_asset`
+== anypoint_exchange_asset
 
 Use the `anypoint_exchange_asset` resource to publish and manage an Anypoint Exchange asset version (one GAV — group, asset, version).
 
@@ -132,13 +132,13 @@ resource "anypoint_exchange_asset" "mcp_asset" {
 * `classifier` - The file format classifier (for example, `oas`, `raml`, `graphql`, `proto`, `wsdl`, `mule-policy`). Required when `file_path` is set. Immutable after creation.
 * `file_path` - Path to the spec file or archive to upload. Create-time only. Immutable after creation.
 * `main_file` - The main file within an archive (for example, the entry-point spec file inside a `.zip`).
-* `additional_file` - (Block List) Extra files to upload alongside `file_path` in the same publish (for example, a policy JAR + policy definition YAML). Create-time only. See xref:nested-schema-for-additional-file[Nested Schema for `additional_file`].
+* `additional_file` - (Block List) Extra files to upload alongside `file_path` in the same publish (for example, a policy JAR + policy definition YAML). Create-time only. See <<nested-schema-for-additional-file>>.
 * `tags` - (List of String) Tags for the asset version.
 * `terms_and_conditions` - Markdown content for the Terms and Conditions portal page.
-* `pages` - (Block List) Portal documentation pages. See xref:nested-schema-for-pages[Nested Schema for `pages`].
-* `instances` - (Block List) External (non-managed) API instances. Authoritative: removing an entry deletes the instance. See xref:nested-schema-for-instances[Nested Schema for `instances`].
-* `categories` - (Block List) Org-taxonomy category assignments. See xref:nested-schema-for-categories[Nested Schema for `categories`].
-* `custom_fields` - (Block List) Org-metadata custom fields. See xref:nested-schema-for-custom-fields[Nested Schema for `custom_fields`].
+* `pages` - (Block List) Portal documentation pages. See <<nested-schema-for-pages>>.
+* `instances` - (Block List) External (non-managed) API instances. Authoritative: removing an entry deletes the instance. See <<nested-schema-for-instances>>.
+* `categories` - (Block List) Org-taxonomy category assignments. See <<nested-schema-for-categories>>.
+* `custom_fields` - (Block List) Org-metadata custom fields. See <<nested-schema-for-custom-fields>>.
 
 === Read-Only Attributes
 
@@ -153,13 +153,13 @@ resource "anypoint_exchange_asset" "mcp_asset" {
 * `manager` - The user who manages the asset. Can't be set via Terraform.
 
 [#nested-schema-for-additional-file]
-=== Nested Schema for `additional_file`
+=== Nested Schema for additional_file
 
 * `path` - (Required) The local path to the additional file.
 * `classifier` - (Required) The file format classifier for this file (for example, `policy-definition`).
 
 [#nested-schema-for-pages]
-=== Nested Schema for `pages`
+=== Nested Schema for pages
 
 * `page_name` - (Required) The page name. Can't contain `%`, `@`, `*`, `+`, `/`, or `_`.
 * `content` - (Required) The page content in Markdown.
@@ -171,7 +171,7 @@ Pages are ordered by creation time. Reordering requires recreating the resource.
 ====
 
 [#nested-schema-for-instances]
-=== Nested Schema for `instances`
+=== Nested Schema for instances
 
 * `name` - (Required) The instance name.
 * `endpoint_uri` - (Required) The endpoint URI.
@@ -179,13 +179,13 @@ Pages are ordered by creation time. Reordering requires recreating the resource.
 * `instance_id` - _(Read-Only)_ The platform-assigned instance ID.
 
 [#nested-schema-for-categories]
-=== Nested Schema for `categories`
+=== Nested Schema for categories
 
 * `key` - (Required) The category key as defined in the org taxonomy.
 * `values` - (Required, List of String) The category values.
 
 [#nested-schema-for-custom-fields]
-=== Nested Schema for `custom_fields`
+=== Nested Schema for custom_fields
 
 * `key` - (Required) The custom field key.
 * `values` - (Required, List of String) The custom field values.
@@ -232,7 +232,7 @@ terraform apply
 terraform import anypoint_exchange_asset.imported <group_id>/<asset_id>/<version>
 ----
 
-== `anypoint_exchange_asset` Data Source
+== anypoint_exchange_asset Data Source
 
 Use the `anypoint_exchange_asset` data source to read the full details of a specific Exchange asset version by GAV (group, asset, version).
 
@@ -280,7 +280,7 @@ output "page_names" {
 * `created_date` - Timestamp when the asset was created.
 * `updated_date` - Timestamp when the asset was last updated.
 
-== `anypoint_exchange_assets` Data Source
+== anypoint_exchange_assets Data Source
 
 Use the `anypoint_exchange_assets` data source to list Exchange assets in an org, optionally filtered by type or search terms.
 
@@ -312,10 +312,10 @@ output "asset_ids" {
 
 === Read-Only Attributes
 
-* `assets` - (List of Object) The list of assets. See xref:nested-schema-for-assets[Nested Schema for `assets`].
+* `assets` - (List of Object) The list of assets. See <<nested-schema-for-assets>>.
 
 [#nested-schema-for-assets]
-=== Nested Schema for `assets`
+=== Nested Schema for assets
 
 * `group_id` - The group ID.
 * `asset_id` - The asset slug identifier.

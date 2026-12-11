@@ -4,7 +4,7 @@ Use Access Management resources to manage organizations, environments, connected
 
 Access Management resources use a connected-app (`client_credentials`) token, which must have the appropriate org-level permissions. Only the `anypoint_organization` and `anypoint_environment` resources require user credentials (`auth_type = "user"`).
 
-== `anypoint_connected_app`
+== anypoint_connected_app
 
 Use the `anypoint_connected_app` resource to create and manage Anypoint Connected Applications for programmatic access to Anypoint Platform APIs.
 
@@ -73,7 +73,7 @@ resource "anypoint_connected_app" "user_behalf" {
 * `organization_id` - The organization ID. If not specified, uses the organization from provider credentials.
 * `public_keys` - (List of String) Public keys for the JWT Bearer grant type.
 * `redirect_uris` - (List of String) OAuth redirect URIs. Required for user-behalf apps to be editable in the Anypoint UI.
-* `scopes` - (Attributes Set) Scopes assigned to the app. When set, this list is authoritative. Scopes assigned outside of Terraform are removed on the next apply. Omit to leave scopes unmanaged. Supplying `= []` removes all user-assigned scopes. See xref:nested-schema-for-scopes-connected-app[Nested Schema for `scopes`].
+* `scopes` - (Attributes Set) Scopes assigned to the app. When set, this list is authoritative. Scopes assigned outside of Terraform are removed on the next apply. Omit to leave scopes unmanaged. Supplying `= []` removes all user-assigned scopes. See <<nested-schema-for-scopes-connected-app>>.
 
 [NOTE]
 ====
@@ -89,7 +89,7 @@ The platform automatically assigns an undeletable profile scope to every connect
 * `updated_at` - Timestamp when the app was last updated.
 
 [#nested-schema-for-scopes-connected-app]
-=== Nested Schema for `scopes`
+=== Nested Schema for scopes
 
 * `scope` - (Required) The scope display name as shown in the Anypoint UI (for example, `Read Applications`, `Exchange Viewer`). Use the `anypoint_available_scopes` data source to discover valid values. Scope identifiers (for example, `read:applications`) are also accepted.
 * `context_params` - (Map of String) Context parameters. For `client_credentials` apps, `org` is required on every scope; add `envId` for environment-scoped scopes. User-behalf apps ignore `context_params`. Missing `org` on a `client_credentials` scope causes a `400` error at apply time and can leave the app in an inconsistent state with credentials outside Terraform state.
@@ -140,7 +140,7 @@ terraform import anypoint_connected_app.imported <client_id>
 terraform import anypoint_connected_app.imported <org_id>:<client_id>
 ----
 
-== `anypoint_connected_app_scopes`
+== anypoint_connected_app_scopes
 
 [CAUTION]
 ====
@@ -182,14 +182,14 @@ resource "anypoint_connected_app_scopes" "example" {
 === Required Arguments
 
 * `connected_app_id` - The ID of the connected application to manage scopes for.
-* `scopes` - (Block Set) The set of scopes to assign to the connected application. See xref:nested-schema-for-scopes-connected-app-scopes[Nested Schema for `scopes`].
+* `scopes` - (Block Set) The set of scopes to assign to the connected application. See <<nested-schema-for-scopes-connected-app-scopes>>.
 
 === Read-Only Attributes
 
 * `id` - The unique identifier for the connected app scopes (same as `connected_app_id`).
 
 [#nested-schema-for-scopes-connected-app-scopes]
-=== Nested Schema for `scopes`
+=== Nested Schema for scopes
 
 * `scope` - (Required) The scope name (for example, `admin:cloudhub`, `read:applications`).
 * `context_params` - (Map of String) Context parameters for the scope (for example, organization ID).
@@ -231,7 +231,7 @@ terraform apply
 terraform import anypoint_connected_app_scopes.imported <connected_app_id>
 ----
 
-== `anypoint_environment`
+== anypoint_environment
 
 Use the `anypoint_environment` resource to manage Anypoint Platform environments.
 
@@ -318,7 +318,7 @@ terraform apply
 terraform import anypoint_environment.imported <environment_id>
 ----
 
-== `anypoint_organization`
+== anypoint_organization
 
 Use the `anypoint_organization` resource to create and manage Anypoint Platform organizations (business groups).
 
@@ -382,7 +382,7 @@ resource "anypoint_organization" "example" {
 
 === Optional Arguments
 
-* `entitlements` - (Block) Entitlements for the organization. Only declared fields are managed by Terraform. See xref:nested-schema-for-entitlements[Nested Schema for `entitlements`].
+* `entitlements` - (Block) Entitlements for the organization. Only declared fields are managed by Terraform. See <<nested-schema-for-entitlements>>.
 
 === Read-Only Attributes
 
@@ -407,7 +407,7 @@ resource "anypoint_organization" "example" {
 * `tenant_organization_ids` - List of tenant organization IDs.
 * `updated_at` - The last update timestamp of the organization.
 
-=== Nested Schema for `entitlements`
+=== Nested Schema for entitlements
 
 Only the fields you declare are managed by Terraform. Fields you omit aren't tracked and won't be reverted if the platform changes them.
 
@@ -461,7 +461,7 @@ Only the fields you declare are managed by Terraform. Fields you omit aren't tra
 `static_ips` and `vpns` entitlements are managed server-side by Anypoint and aren't settable via Terraform. Configure them through the Anypoint UI or API.
 ====
 
-=== Nested Schema for `environments`
+=== Nested Schema for environments
 
 [NOTE]
 ====
@@ -476,7 +476,7 @@ When a new organization is created, Anypoint Platform automatically provisions t
 * `is_production` - Whether the environment is a production environment. _(Read-Only)_
 * `arc_namespace` - The ARC namespace of the environment. _(Optional)_
 
-=== Nested Schema for `subscription`
+=== Nested Schema for subscription
 
 * `category` - The subscription category. _(Read-Only)_
 * `type` - The subscription type. _(Read-Only)_
@@ -524,7 +524,7 @@ terraform apply
 terraform import anypoint_organization.imported <organization_id>
 ----
 
-== `anypoint_role`
+== anypoint_role
 
 Use the `anypoint_role` resource to manage Anypoint Platform role groups (custom or default), including their inline permission assignments and member list.
 
@@ -572,7 +572,7 @@ resource "anypoint_role" "example" {
 
 * `description` - A description of the role group. Optional and computed. If you omit it, the server-resolved value is retained and won't be wiped when you change other fields.
 * `organization_id` - The organization ID where the role group is created. If not specified, uses the organization from provider credentials.
-* `permissions` - (Attributes Set) The set of permissions granted by this role group. When set, this list is authoritative. Permissions not listed here are removed on apply. Omit to leave permissions unmanaged. Supplying `= []` declares no managed permissions and removes any that exist. System (internal) assignments are never modified. See xref:nested-schema-for-permissions-role[Nested Schema for `permissions`].
+* `permissions` - (Attributes Set) The set of permissions granted by this role group. When set, this list is authoritative. Permissions not listed here are removed on apply. Omit to leave permissions unmanaged. Supplying `= []` declares no managed permissions and removes any that exist. System (internal) assignments are never modified. See <<nested-schema-for-permissions-role>>.
 * `members` - (Set of String) The set of usernames that are members of this role group. When set, this list is authoritative. Members not listed here are removed on apply. Omit to leave membership unmanaged. Usernames are case-insensitive. Use the `anypoint_users` data source to discover usernames.
 
 [NOTE]
@@ -589,7 +589,7 @@ Platform side-effect grants (for example, the auto-added org-scoped "Business Gr
 * `updated_at` - Timestamp when the role group was last updated.
 
 [#nested-schema-for-permissions-role]
-=== Nested Schema for `permissions`
+=== Nested Schema for permissions
 
 * `name` - (Required) The permission display name as shown in the Anypoint UI (for example, `Exchange Viewer`). Case-insensitive. Use the `anypoint_available_permissions` data source to discover valid values.
 * `context_params` - (Map of String) Context parameters. Typically `org` (organization ID) and, for environment-scoped permissions, `envId`.
@@ -630,7 +630,7 @@ terraform apply
 terraform import anypoint_role.imported <role_group_id>
 ----
 
-== `anypoint_team`
+== anypoint_team
 
 Use the `anypoint_team` resource to manage teams in Anypoint Platform, including their role assignments and member list.
 
@@ -696,8 +696,8 @@ resource "anypoint_team" "sub_team" {
 * `organization_id` - Organization ID where the team will be created. If not provided, the organization ID is inferred from connected app credentials.
 * `parent_team_id` - The ID of the parent team. If omitted, the org's root team is used. Use the `anypoint_teams` data source to look up team IDs by name.
 * `team_type` - The type of team. Defaults to `internal`. Changing the type requires the target type to be enabled in the org.
-* `members` - (Attributes Set) Members of this team. When set, this list is authoritative. Members not listed are removed on apply. Omit to leave membership unmanaged. Members assigned via external groups (SAML/SCIM) are never modified. See xref:nested-schema-for-members-team[Nested Schema for `members`].
-* `permissions` - (Attributes Set) Permissions assigned to this team. When set, this list is authoritative. Permissions not listed are removed on apply. Omit to leave permissions unmanaged. System (internal) assignments are never modified. See xref:nested-schema-for-permissions-team[Nested Schema for `permissions`].
+* `members` - (Attributes Set) Members of this team. When set, this list is authoritative. Members not listed are removed on apply. Omit to leave membership unmanaged. Members assigned via external groups (SAML/SCIM) are never modified. See <<nested-schema-for-members-team>>.
+* `permissions` - (Attributes Set) Permissions assigned to this team. When set, this list is authoritative. Permissions not listed are removed on apply. Omit to leave permissions unmanaged. System (internal) assignments are never modified. See <<nested-schema-for-permissions-team>>.
 
 === Read-Only Attributes
 
@@ -706,13 +706,13 @@ resource "anypoint_team" "sub_team" {
 * `updated_at` - The timestamp when the team was last updated.
 
 [#nested-schema-for-permissions-team]
-=== Nested Schema for `permissions`
+=== Nested Schema for permissions
 
 * `name` - (Required) The permission display name (for example, `Exchange Viewer`). Case-insensitive. Use the `anypoint_available_permissions` data source to discover valid values.
 * `context_params` - (Map of String) Context parameters. Typically `org` and, for environment-scoped permissions, `envId`.
 
 [#nested-schema-for-members-team]
-=== Nested Schema for `members`
+=== Nested Schema for members
 
 * `username` - (Required) The username. Case-insensitive. Use the `anypoint_users` data source to discover usernames.
 * `membership_type` - The membership type: `member` (default) or `maintainer`. Maintainers can manage team membership and child teams.
@@ -755,7 +755,7 @@ terraform apply
 terraform import anypoint_team.imported <team_id>
 ----
 
-== `anypoint_available_permissions` Data Source
+== anypoint_available_permissions Data Source
 
 Use the `anypoint_available_permissions` data source to list all permissions that can be assigned to role groups and teams.
 
@@ -785,16 +785,16 @@ output "all_permission_names" {
 
 === Read-Only Attributes
 
-* `permissions` - (List of Object) The list of available permissions. See xref:nested-schema-for-permissions-available[Nested Schema for `permissions`].
+* `permissions` - (List of Object) The list of available permissions. See <<nested-schema-for-permissions-available>>.
 
 [#nested-schema-for-permissions-available]
-=== Nested Schema for `permissions`
+=== Nested Schema for permissions
 
 * `role_id` - The permission's unique ID.
 * `name` - The permission display name. Use this value in `anypoint_role` `permissions[].name` and `anypoint_team` `roles[].name`.
 * `description` - A description of the permission.
 
-== `anypoint_available_scopes` Data Source
+== anypoint_available_scopes Data Source
 
 Use the `anypoint_available_scopes` data source to list all scopes available for connected apps.
 
@@ -825,10 +825,10 @@ output "scope_display_names" {
 === Read-Only Attributes
 
 * `id` - Static value `"catalog"`. This data source isn't org-scoped.
-* `scopes` - (List of Object) The list of available scopes. See xref:nested-schema-for-scopes-available[Nested Schema for `scopes`].
+* `scopes` - (List of Object) The list of available scopes. See <<nested-schema-for-scopes-available>>.
 
 [#nested-schema-for-scopes-available]
-=== Nested Schema for `scopes`
+=== Nested Schema for scopes
 
 * `display_name` - The scope display name. Use this value in `anypoint_connected_app` `scopes[].scope`.
 * `scope` - The scope identifier (for example, `admin:cloudhub`). Also accepted in `scopes[].scope`, but display names are preferred.
@@ -836,7 +836,7 @@ output "scope_display_names" {
 * `product_label` - The product label for the scope.
 * `internal` - Whether this is an internal scope. Only visible when `include_internal = true`.
 
-== `anypoint_connected_app` Data Source
+== anypoint_connected_app Data Source
 
 Use the `anypoint_connected_app` data source to read the configuration of a single connected app by ID.
 
@@ -875,7 +875,7 @@ output "scopes" {
 * `client_uri` - The website URL.
 * `enabled` - Whether the connected app is enabled.
 * `owner_user_id` - The user ID of the app owner.
-* `scopes` - (List of Object) The scopes assigned to the app. See xref:nested-schema-for-scopes-connected-app-ds[Nested Schema for `scopes`].
+* `scopes` - (List of Object) The scopes assigned to the app. See <<nested-schema-for-scopes-connected-app-ds>>.
 * `created_at` - Timestamp when the app was created.
 * `updated_at` - Timestamp when the app was last updated.
 
@@ -885,12 +885,12 @@ output "scopes" {
 ====
 
 [#nested-schema-for-scopes-connected-app-ds]
-=== Nested Schema for `scopes`
+=== Nested Schema for scopes
 
 * `scope` - The scope display name or identifier.
 * `context_params` - (Map of String) Context parameters.
 
-== `anypoint_connected_apps` data source
+== anypoint_connected_apps data source
 
 Use the `anypoint_connected_apps` data source to list all connected apps in an org.
 
@@ -916,9 +916,9 @@ output "enabled_apps" {
 
 === Read-Only Attributes
 
-* `apps` - (List of Object) The list of connected apps. See xref:nested-schema-for-apps[Nested Schema for `apps`].
+* `apps` - (List of Object) The list of connected apps. See <<nested-schema-for-apps>>.
 
-=== Nested Schema for `apps`
+=== Nested Schema for apps
 
 * `client_id` - The client ID of the connected app.
 * `name` - The name of the connected app.
@@ -930,7 +930,7 @@ output "enabled_apps" {
 * `created_at` - Timestamp when the app was created.
 * `updated_at` - Timestamp when the app was last updated.
 
-== `anypoint_role` Data Source
+== anypoint_role Data Source
 
 Use the `anypoint_role` data source to read the configuration of a single role group by ID.
 
@@ -970,18 +970,18 @@ output "role_members" {
 * `description` - The description of the role group.
 * `editable` - Whether the role group can be edited.
 * `external_names` - (List of String) External group names mapped to this role group (SSO/SAML).
-* `permissions` - (List of Object) The permissions granted by this role group. Excludes system/internal assignments and platform side-effect grants. See xref:nested-schema-for-permissions-role-ds[Nested Schema for `permissions`].
+* `permissions` - (List of Object) The permissions granted by this role group. Excludes system/internal assignments and platform side-effect grants. See <<nested-schema-for-permissions-role-ds>>.
 * `members` - (List of String) The usernames of members in this role group.
 * `created_at` - Timestamp when the role group was created.
 * `updated_at` - Timestamp when the role group was last updated.
 
 [#nested-schema-for-permissions-role-ds]
-=== Nested Schema for `permissions`
+=== Nested Schema for permissions
 
 * `name` - The permission display name.
 * `context_params` - (Map of String) Context parameters.
 
-== `anypoint_roles` Data Source
+== anypoint_roles Data Source
 
 Use the `anypoint_roles` data source to list all role groups in an org.
 
@@ -1007,10 +1007,10 @@ output "admin_role" {
 
 === Read-Only Attributes
 
-* `roles` - (List of Object) The list of role groups. See xref:nested-schema-for-roles-roles-ds[Nested Schema for `roles`].
+* `roles` - (List of Object) The list of role groups. See <<nested-schema-for-roles-roles-ds>>.
 
 [#nested-schema-for-roles-roles-ds]
-=== Nested Schema for `roles`
+=== Nested Schema for roles
 
 * `id` - The role group ID.
 * `name` - The name of the role group.
@@ -1020,7 +1020,7 @@ output "admin_role" {
 * `created_at` - Timestamp when the role group was created.
 * `updated_at` - Timestamp when the role group was last updated.
 
-== `anypoint_team` Data Source
+== anypoint_team Data Source
 
 Use the `anypoint_team` data source to read the configuration of a single team by ID.
 
@@ -1056,25 +1056,25 @@ output "team_members" {
 * `name` - The name of the team.
 * `parent_team_id` - The ID of the parent team. Null for the root team.
 * `team_type` - The type of team.
-* `permissions` - (Attributes List) Permissions assigned to this team. Excludes system/internal assignments. See xref:nested-schema-for-permissions-team-ds[Nested Schema for `permissions`].
-* `members` - (Attributes List) Members of this team. See xref:nested-schema-for-members-team-ds[Nested Schema for `members`].
+* `permissions` - (Attributes List) Permissions assigned to this team. Excludes system/internal assignments. See <<nested-schema-for-permissions-team-ds>>.
+* `members` - (Attributes List) Members of this team. See <<nested-schema-for-members-team-ds>>.
 * `created_at` - Timestamp when the team was created.
 * `updated_at` - Timestamp when the team was last updated.
 
 [#nested-schema-for-permissions-team-ds]
-=== Nested Schema for `permissions`
+=== Nested Schema for permissions
 
 * `name` - The permission display name.
 * `context_params` - (Map of String) Context parameters.
 
 [#nested-schema-for-members-team-ds]
-=== Nested Schema for `members`
+=== Nested Schema for members
 
 * `username` - The username.
 * `membership_type` - The membership type (`member` or `maintainer`).
 * `is_assigned_via_external_groups` - Whether this member was assigned via an external group (SAML/SCIM).
 
-== `anypoint_teams` Data Source
+== anypoint_teams Data Source
 
 Use the `anypoint_teams` data source to list all teams in an org, or filter by name.
 
@@ -1110,9 +1110,9 @@ resource "anypoint_team" "sub_team" {
 
 === Read-Only Attributes
 
-* `teams` - (List of Object) The list of teams. See xref:nested-schema-for-teams[Nested Schema for `teams`].
+* `teams` - (List of Object) The list of teams. See <<nested-schema-for-teams>>.
 
-=== Nested Schema for `teams`
+=== Nested Schema for teams
 
 * `id` - The team ID.
 * `name` - The name of the team.
@@ -1122,7 +1122,7 @@ resource "anypoint_team" "sub_team" {
 * `created_at` - Timestamp when the team was created.
 * `updated_at` - Timestamp when the team was last updated.
 
-== `anypoint_users` Data Source
+== anypoint_users Data Source
 
 Use the `anypoint_users` data source to list users in an org. Use it to discover usernames for the `members` attribute on `anypoint_role` and `anypoint_team`.
 
@@ -1153,9 +1153,9 @@ output "user_id_by_email" {
 
 === Read-Only Attributes
 
-* `users` - (List of Object) The list of users. See xref:nested-schema-for-users[Nested Schema for `users`].
+* `users` - (List of Object) The list of users. See <<nested-schema-for-users>>.
 
-=== Nested Schema for `users`
+=== Nested Schema for users
 
 * `id` - The user ID.
 * `username` - The username. Use this value in `anypoint_role` `members` and `anypoint_team` `members[].username`.

@@ -4,7 +4,7 @@ Use Self-Managed Gateway resources to manage registration tokens and retrieve st
 
 When you create a `anypoint_self_managed_gateway` resource, the platform mints a registration token. You then use that token to register your Flex Gateway runtime (running on Docker, Linux, or Kubernetes) with the Anypoint control plane. Terraform doesn't provision the runtime itself, it only manages the registration record on the platform side.
 
-== `anypoint_self_managed_gateway`
+== anypoint_self_managed_gateway
 
 Use the `anypoint_self_managed_gateway` resource to create a self-managed gateway registration in Anypoint Platform and retrieve the registration token needed to connect your Flex Gateway runtime.
 
@@ -133,7 +133,7 @@ terraform import anypoint_self_managed_gateway.imported <environment_id>/<name>
 terraform import anypoint_self_managed_gateway.imported <organization_id>/<environment_id>/<name>
 ----
 
-== `anypoint_self_managed_gateway` Data Source
+== anypoint_self_managed_gateway Data Source
 
 Use the `anypoint_self_managed_gateway` data source to read the full details of a single self-managed gateway by ID, including per-replica status.
 
@@ -168,18 +168,18 @@ output "connected_replica_ids" {
 * `last_update` - Timestamp of the last status update (RFC 3339).
 * `tags` - (List of String) Tags assigned to the gateway.
 * `versions` - (List of String) Runtime versions reported by the gateway's replicas. Empty until at least one replica reports in.
-* `replicas` - (List of Object) Coarse status-bucket summary across all replicas. See xref:nested-schema-for-replicas-singular[Nested Schema for `replicas`].
-* `replica_details` - (List of Object) Rich per-node replica detail. See xref:nested-schema-for-replica-details[Nested Schema for `replica_details`].
+* `replicas` - (List of Object) Coarse status-bucket summary across all replicas. See <<nested-schema-for-replicas-singular>>.
+* `replica_details` - (List of Object) Rich per-node replica detail. See <<nested-schema-for-replica-details>>.
 
 [#nested-schema-for-replicas-singular]
-=== Nested Schema for `replicas`
+=== Nested Schema for replicas
 
 * `status` - The status bucket (for example, `CONNECTED`, `DISCONNECTED`).
 * `count` - The number of replicas in this status bucket.
 * `certificate_expiration_dates` - (List of String) Certificate expiration dates for replicas in this bucket.
 
 [#nested-schema-for-replica-details]
-=== Nested Schema for `replica_details`
+=== Nested Schema for replica_details
 
 * `id` - The replica ID.
 * `node_id` - The node ID.
@@ -195,7 +195,7 @@ output "connected_replica_ids" {
 * `cid` - The cluster ID.
 * `provider` - The infrastructure provider.
 
-== `anypoint_self_managed_gateways` Data Source
+== anypoint_self_managed_gateways Data Source
 
 Use the `anypoint_self_managed_gateways` data source to list all self-managed gateways that have registered in an environment.
 
@@ -230,20 +230,20 @@ output "connected_gateways" {
 === Read-Only Attributes
 
 * `id` - Composite identifier `<organization_id>/<environment_id>`.
-* `gateways` - (List of Object) The list of registered gateways. See xref:nested-schema-for-gateways-list[Nested Schema for `gateways`].
+* `gateways` - (List of Object) The list of registered gateways. See <<nested-schema-for-gateways-list>>.
 
 [#nested-schema-for-gateways-list]
-=== Nested Schema for `gateways`
+=== Nested Schema for gateways
 
 * `id` - The gateway ID.
 * `name` - The name of the gateway.
 * `status` - The gateway status (`CONNECTED`, `DISCONNECTED`, or `DELETED`).
 * `last_update` - Timestamp of the last status update (RFC 3339).
 * `tags` - (List of String) Tags assigned to the gateway.
-* `replicas` - (List of Object) Coarse status-bucket summary. See xref:nested-schema-for-replicas-list[Nested Schema for `replicas`].
+* `replicas` - (List of Object) Coarse status-bucket summary. See <<nested-schema-for-replicas-list>>.
 
 [#nested-schema-for-replicas-list]
-=== Nested Schema for `replicas`
+=== Nested Schema for replicas
 
 * `status` - The status bucket.
 * `count` - The number of replicas in this status bucket.

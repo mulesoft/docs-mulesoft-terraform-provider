@@ -3,7 +3,7 @@
 Use policy resources to apply policies declaratively to APIs, MCP servers, gateways, and AI agent resources.
 
 
-== `anypoint_api_policy_a2a_agent_card`
+== anypoint_api_policy_a2a_agent_card
 
 Use the `anypoint_api_policy_a2a_agent_card` resource to publish and manage an A2A Agent Card on an Anypoint API instance. The agent card describes your AI agent's capabilities and is served at a configurable path.
 
@@ -54,7 +54,7 @@ resource "anypoint_api_policy_a2a_agent_card" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `content` - (Required) The agent card content as a JSON string.
 * `card_path` - Path where the agent card is served.
@@ -137,7 +137,7 @@ terraform apply
 terraform import anypoint_api_policy_a2a_agent_card.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_a2a_pii_detector`
+== anypoint_api_policy_a2a_pii_detector
 
 Use the `anypoint_api_policy_a2a_pii_detector` resource to detect and act on personally identifiable information (PII) in requests to an Anypoint API instance.
 
@@ -185,7 +185,7 @@ resource "anypoint_api_policy_a2a_pii_detector" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `entities` - (Required, List of String) PII entity types to detect. Valid values: `Email`, `Credit Card`, `Phone Number`, `US SSN`.
 * `action` - Action to take when PII is detected (for example, `Reject`).
@@ -264,7 +264,7 @@ terraform apply
 terraform import anypoint_api_policy_a2a_pii_detector.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_a2a_prompt_decorator`
+== anypoint_api_policy_a2a_prompt_decorator
 
 Use the `anypoint_api_policy_a2a_prompt_decorator` resource to prepend or append text and file content to prompts on an Anypoint API instance.
 
@@ -316,7 +316,7 @@ resource "anypoint_api_policy_a2a_prompt_decorator" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `file_decorators` - (Dynamic) File-based prompt decorators to inject.
 * `text_decorators` - (Dynamic) Text-based prompt decorators to inject.
@@ -395,7 +395,7 @@ terraform apply
 terraform import anypoint_api_policy_a2a_prompt_decorator.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_a2a_schema_validation`
+== anypoint_api_policy_a2a_schema_validation
 
 Use the `anypoint_api_policy_a2a_schema_validation` resource to manage an A2A Schema Validation policy on an Anypoint API instance.
 
@@ -514,7 +514,7 @@ terraform apply
 terraform import anypoint_api_policy_a2a_schema_validation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_a2a_token_rate_limit`
+== anypoint_api_policy_a2a_token_rate_limit
 
 Use the `anypoint_api_policy_a2a_token_rate_limit` resource to enforce token-based rate limits on an Anypoint API instance.
 
@@ -563,7 +563,7 @@ resource "anypoint_api_policy_a2a_token_rate_limit" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `maximum_tokens` - (Required) Maximum number of tokens allowed in the time period.
 * `time_period_in_milliseconds` - (Required) Duration of the rate limit window in milliseconds.
@@ -643,7 +643,7 @@ terraform apply
 terraform import anypoint_api_policy_a2a_token_rate_limit.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_body_transformation`
+== anypoint_api_policy_body_transformation
 
 Use the `anypoint_api_policy_body_transformation` resource to apply a DataWeave script to transform request or response bodies on an Anypoint API instance.
 
@@ -691,7 +691,7 @@ resource "anypoint_api_policy_body_transformation" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `script` - (Required) The DataWeave transformation script.
 * `request_flow` - Which flow to apply the transformation to (`request` or `response`).
@@ -770,7 +770,7 @@ terraform apply
 terraform import anypoint_api_policy_body_transformation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_circuit_breaker`
+== anypoint_api_policy_circuit_breaker
 
 Use the `anypoint_api_policy_circuit_breaker` resource to protect upstream services from cascading failures by opening the circuit when error or slow-call thresholds are exceeded.
 
@@ -822,7 +822,7 @@ resource "anypoint_api_policy_circuit_breaker" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `thresholds` - (Required, Dynamic) Circuit breaker threshold configuration object.
 
@@ -900,7 +900,7 @@ terraform apply
 terraform import anypoint_api_policy_circuit_breaker.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_access_block`
+== anypoint_api_policy_access_block
 
 Use the `anypoint_api_policy_access_block` resource to block all access to an Anypoint API instance. Combine with `pointcut_data` to restrict specific methods or URI patterns.
 
@@ -1019,7 +1019,7 @@ terraform apply
 terraform import anypoint_api_policy_access_block.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_client_id_enforcement`
+== anypoint_api_policy_client_id_enforcement
 
 Use the `anypoint_api_policy_client_id_enforcement` resource to require a valid client ID and secret on all requests to an Anypoint API instance.
 
@@ -1068,7 +1068,7 @@ resource "anypoint_api_policy_client_id_enforcement" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `client_id_expression` - DataWeave expression to extract the client ID from the request.
 * `client_secret_expression` - DataWeave expression to extract the client secret from the request.
@@ -1148,7 +1148,7 @@ terraform apply
 terraform import anypoint_api_policy_client_id_enforcement.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_cors`
+== anypoint_api_policy_cors
 
 Use the `anypoint_api_policy_cors` resource to configure Cross-Origin Resource Sharing (CORS) on an Anypoint API instance.
 
@@ -1235,13 +1235,13 @@ resource "anypoint_api_policy_cors" "private" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `origin_groups` - (Required, Dynamic) Array of origin group configurations. Structure differs by branch — see below.
 * `public_resource` - Whether the resource is publicly accessible. Defaults to `false`. Controls which platform schema branch is used.
 * `support_credentials` - Whether to allow credentials in CORS requests.
 
-==== `origin_groups` — public branch (`public_resource = true`)
+==== origin_groups — public branch (public_resource = true)
 
 [cols="1,1,2",options="header"]
 |===
@@ -1252,7 +1252,7 @@ resource "anypoint_api_policy_cors" "private" {
 |`headers` |list(string) |Allowed request headers.
 |===
 
-==== `origin_groups` — non-public branch (`public_resource = false`)
+==== origin_groups — non-public branch (public_resource = false)
 
 [cols="1,1,1,2",options="header"]
 |===
@@ -1344,7 +1344,7 @@ terraform apply
 terraform import anypoint_api_policy_cors.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_credential_injection_basic_auth`
+== anypoint_api_policy_credential_injection_basic_auth
 
 Use the `anypoint_api_policy_credential_injection_basic_auth` resource to inject Basic Auth credentials into upstream requests on an Anypoint API instance.
 
@@ -1391,7 +1391,7 @@ resource "anypoint_api_policy_credential_injection_basic_auth" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `username` - (Required) The username for authentication.
 * `password` - (Required) The password for authentication.
@@ -1472,7 +1472,7 @@ terraform apply
 terraform import anypoint_api_policy_credential_injection_basic_auth.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_credential_injection_oauth2`
+== anypoint_api_policy_credential_injection_oauth2
 
 Use the `anypoint_api_policy_credential_injection_oauth2` resource to fetch an OAuth 2.0 token and inject it into upstream requests on an Anypoint API instance.
 
@@ -1523,7 +1523,7 @@ resource "anypoint_api_policy_credential_injection_oauth2" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `oauth_service` - (Required) URL of the OAuth 2.0 token service.
 * `client_id` - (Required) The OAuth 2.0 client ID.
@@ -1607,7 +1607,7 @@ terraform apply
 terraform import anypoint_api_policy_credential_injection_oauth2.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_credential_injection_oauth2_obo`
+== anypoint_api_policy_credential_injection_oauth2_obo
 
 Use the `anypoint_api_policy_credential_injection_oauth2_obo` resource to exchange an incoming token for a downstream token using the OAuth 2.0 On-Behalf-Of flow, then inject it into upstream requests.
 
@@ -1657,7 +1657,7 @@ resource "anypoint_api_policy_credential_injection_oauth2_obo" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `client_id` - (Required) The OAuth 2.0 client ID.
 * `client_secret` - (Required) The OAuth 2.0 client secret.
@@ -1749,7 +1749,7 @@ terraform apply
 terraform import anypoint_api_policy_credential_injection_oauth2_obo.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_dataweave_request_filter`
+== anypoint_api_policy_dataweave_request_filter
 
 Use the `anypoint_api_policy_dataweave_request_filter` resource to evaluate a DataWeave script against incoming requests and allow or reject them based on the result.
 
@@ -1797,7 +1797,7 @@ resource "anypoint_api_policy_dataweave_request_filter" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `script` - (Required) The DataWeave script to evaluate against the request.
 * `requires_payload` - Whether the script requires access to the request payload.
@@ -1876,7 +1876,7 @@ terraform apply
 terraform import anypoint_api_policy_dataweave_request_filter.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_dataweave_body_transformation`
+== anypoint_api_policy_dataweave_body_transformation
 
 Use the `anypoint_api_policy_dataweave_body_transformation` resource to transform request or response bodies using a DataWeave script on an Anypoint API instance.
 
@@ -1924,7 +1924,7 @@ resource "anypoint_api_policy_dataweave_body_transformation" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `script` - (Required) The DataWeave transformation script.
 * `request_flow` - Which flow to apply the transformation to (`request` or `response`).
@@ -2003,7 +2003,7 @@ terraform apply
 terraform import anypoint_api_policy_dataweave_body_transformation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_dataweave_headers_transformation`
+== anypoint_api_policy_dataweave_headers_transformation
 
 Use the `anypoint_api_policy_dataweave_headers_transformation` resource to transform request or response headers using a DataWeave script on an Anypoint API instance.
 
@@ -2052,7 +2052,7 @@ resource "anypoint_api_policy_dataweave_headers_transformation" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `script` - (Required) The DataWeave transformation script.
 * `request_flow` - Which flow to apply the transformation to (`request` or `response`).
@@ -2132,7 +2132,7 @@ terraform apply
 terraform import anypoint_api_policy_dataweave_headers_transformation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_external_oauth2_access_token_enforcement`
+== anypoint_api_policy_external_oauth2_access_token_enforcement
 
 Use the `anypoint_api_policy_external_oauth2_access_token_enforcement` resource to validate OAuth 2.0 access tokens against an external authorization server on an Anypoint API instance.
 
@@ -2188,7 +2188,7 @@ resource "anypoint_api_policy_external_oauth2_access_token_enforcement" "example
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `token_url` - (Required) URL of the OAuth 2.0 token endpoint.
 * `authentication_timeout` - Authentication request timeout in milliseconds.
@@ -2273,7 +2273,7 @@ terraform apply
 terraform import anypoint_api_policy_external_oauth2_access_token_enforcement.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_header_injection`
+== anypoint_api_policy_header_injection
 
 Use the `anypoint_api_policy_header_injection` resource to add custom headers to inbound requests or outbound responses on an Anypoint API instance.
 
@@ -2326,7 +2326,7 @@ resource "anypoint_api_policy_header_injection" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `inbound_headers` - (Dynamic) Array of inbound headers to inject or remove.
 * `outbound_headers` - (Dynamic) Array of outbound headers to inject or remove.
@@ -2405,7 +2405,7 @@ terraform apply
 terraform import anypoint_api_policy_header_injection.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_header_removal`
+== anypoint_api_policy_header_removal
 
 Use the `anypoint_api_policy_header_removal` resource to strip specific headers from inbound requests or outbound responses on an Anypoint API instance.
 
@@ -2457,7 +2457,7 @@ resource "anypoint_api_policy_header_removal" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `inbound_headers` - (Dynamic) Array of inbound headers to remove.
 * `outbound_headers` - (Dynamic) Array of outbound headers to remove.
@@ -2536,7 +2536,7 @@ terraform apply
 terraform import anypoint_api_policy_header_removal.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_header_transformation`
+== anypoint_api_policy_header_transformation
 
 Use the `anypoint_api_policy_header_transformation` resource to transform request or response headers using a DataWeave script on an Anypoint API instance.
 
@@ -2585,7 +2585,7 @@ resource "anypoint_api_policy_header_transformation" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `script` - (Required) The DataWeave transformation script.
 * `request_flow` - Which flow to apply the transformation to (`request` or `response`).
@@ -2665,7 +2665,7 @@ terraform apply
 terraform import anypoint_api_policy_header_transformation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_health_check`
+== anypoint_api_policy_health_check
 
 Use the `anypoint_api_policy_health_check` resource to expose a health check endpoint on an Anypoint API instance.
 
@@ -2714,7 +2714,7 @@ resource "anypoint_api_policy_health_check" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `endpoint` - The health check endpoint URL.
 * `path` - The health check path.
@@ -2794,7 +2794,7 @@ terraform apply
 terraform import anypoint_api_policy_health_check.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_http_basic_authentication`
+== anypoint_api_policy_http_basic_authentication
 
 Use the `anypoint_api_policy_http_basic_authentication` resource to enforce HTTP Basic Authentication on an Anypoint API instance.
 
@@ -2842,7 +2842,7 @@ resource "anypoint_api_policy_http_basic_authentication" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `username` - (Required) The username for authentication.
 * `password` - (Required) The password for authentication.
@@ -2921,7 +2921,7 @@ terraform apply
 terraform import anypoint_api_policy_http_basic_authentication.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_http_caching`
+== anypoint_api_policy_http_caching
 
 Use the `anypoint_api_policy_http_caching` resource to cache HTTP responses on an Anypoint API instance to reduce upstream load and improve response times.
 
@@ -2974,7 +2974,7 @@ resource "anypoint_api_policy_http_caching" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `http_caching_key` - Expression to compute the cache key.
 * `max_cache_entries` - Maximum number of entries in the cache.
@@ -3060,7 +3060,7 @@ terraform apply
 terraform import anypoint_api_policy_http_caching.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_idle_timeout`
+== anypoint_api_policy_idle_timeout
 
 Use the `anypoint_api_policy_idle_timeout` resource to close idle upstream connections after a configurable period on an Anypoint API instance.
 
@@ -3105,7 +3105,7 @@ resource "anypoint_api_policy_idle_timeout" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `timeout` - (Required) Idle connection timeout in milliseconds.
 
@@ -3183,7 +3183,7 @@ terraform apply
 terraform import anypoint_api_policy_idle_timeout.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_intask_authentication_policy`
+== anypoint_api_policy_intask_authentication_policy
 
 Use the `anypoint_api_policy_intask_authentication_policy` resource to delegate authentication to a secondary OAuth 2.0 provider on an Anypoint API instance.
 
@@ -3234,7 +3234,7 @@ resource "anypoint_api_policy_intask_authentication_policy" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `authorization_endpoint` - (Required) URL of the OAuth 2.0 authorization endpoint.
 * `redirect_uri` - (Required) The redirect URI for the OAuth 2.0 flow.
@@ -3324,7 +3324,7 @@ terraform apply
 terraform import anypoint_api_policy_intask_authentication_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_intask_authorization_code_policy`
+== anypoint_api_policy_intask_authorization_code_policy
 
 Use the `anypoint_api_policy_intask_authorization_code_policy` resource to enforce the OAuth 2.0 Authorization Code flow via a secondary provider on an Anypoint API instance.
 
@@ -3374,7 +3374,7 @@ resource "anypoint_api_policy_intask_authorization_code_policy" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `authorization_endpoint` - (Required) URL of the OAuth 2.0 authorization endpoint.
 * `redirect_uri` - (Required) The redirect URI for the OAuth 2.0 flow.
@@ -3461,7 +3461,7 @@ terraform apply
 terraform import anypoint_api_policy_intask_authorization_code_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_ip_allowlist`
+== anypoint_api_policy_ip_allowlist
 
 Use the `anypoint_api_policy_ip_allowlist` resource to restrict access to an Anypoint API instance to a specific set of IP addresses or CIDR blocks.
 
@@ -3510,7 +3510,7 @@ resource "anypoint_api_policy_ip_allowlist" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `ip_expression` - (Required) Expression to extract the client IP address from the request.
 * `ips` - (Required, List of String) IP addresses or CIDR blocks to allow. Must be a list of strings, not a comma-separated string.
@@ -3590,7 +3590,7 @@ terraform apply
 terraform import anypoint_api_policy_ip_allowlist.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_ip_blocklist`
+== anypoint_api_policy_ip_blocklist
 
 Use the `anypoint_api_policy_ip_blocklist` resource to deny access to an Anypoint API instance from specific IP addresses or CIDR blocks.
 
@@ -3639,7 +3639,7 @@ resource "anypoint_api_policy_ip_blocklist" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `ip_expression` - (Required) Expression to extract the client IP address from the request.
 * `ips` - (Required, List of String) IP addresses or CIDR blocks to block. Must be a list of strings, not a comma-separated string.
@@ -3719,7 +3719,7 @@ terraform apply
 terraform import anypoint_api_policy_ip_blocklist.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_injection_protection`
+== anypoint_api_policy_injection_protection
 
 Use the `anypoint_api_policy_injection_protection` resource to detect and block SQL, script, and other injection attacks on an Anypoint API instance.
 
@@ -3770,7 +3770,7 @@ resource "anypoint_api_policy_injection_protection" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `built_in_protections` - (Dynamic) Built-in injection protection types to enable (for example, `sql-injection`, `script-injection`).
 * `custom_protections` - (Dynamic) Custom injection protection regex patterns.
@@ -3853,7 +3853,7 @@ terraform apply
 terraform import anypoint_api_policy_injection_protection.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_json_threat_protection`
+== anypoint_api_policy_json_threat_protection
 
 Use the `anypoint_api_policy_json_threat_protection` resource to protect an Anypoint API instance against malicious JSON payloads by enforcing structural limits.
 
@@ -3904,7 +3904,7 @@ resource "anypoint_api_policy_json_threat_protection" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `max_container_depth` - Maximum nesting depth for JSON containers.
 * `max_string_value_length` - Maximum length for JSON string values.
@@ -3986,7 +3986,7 @@ terraform apply
 terraform import anypoint_api_policy_json_threat_protection.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_jwt_validation`
+== anypoint_api_policy_jwt_validation
 
 Use the `anypoint_api_policy_jwt_validation` resource to validate JWT tokens on incoming requests to an Anypoint API instance.
 
@@ -4059,7 +4059,7 @@ resource "anypoint_api_policy_jwt_validation" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `jwt_origin` - (Required) Where the JWT token is extracted from (for example, `httpBearerAuthenticationHeader`).
 * `claims_to_headers` - (Dynamic) Array mapping JWT claims to response headers.
@@ -4157,7 +4157,7 @@ terraform apply
 terraform import anypoint_api_policy_jwt_validation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_ldap_authentication`
+== anypoint_api_policy_ldap_authentication
 
 Use the `anypoint_api_policy_ldap_authentication` resource to authenticate incoming requests against an LDAP directory on an Anypoint API instance.
 
@@ -4209,7 +4209,7 @@ resource "anypoint_api_policy_ldap_authentication" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `ldap_server_url` - (Required) URL of the LDAP server.
 * `ldap_server_user_dn` - (Required) Distinguished name of the LDAP bind user.
@@ -4292,7 +4292,7 @@ terraform apply
 terraform import anypoint_api_policy_ldap_authentication.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_bedrock_llm_provider_policy`
+== anypoint_api_policy_bedrock_llm_provider_policy
 
 Use the `anypoint_api_policy_bedrock_llm_provider_policy` resource to configure AWS Bedrock as the LLM provider for an Anypoint API instance.
 
@@ -4341,7 +4341,7 @@ resource "anypoint_api_policy_bedrock_llm_provider_policy" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `aws_access_key_id` - (Required) AWS access key ID.
 * `aws_region` - (Required) AWS region for the Bedrock service.
@@ -4424,7 +4424,7 @@ terraform apply
 terraform import anypoint_api_policy_bedrock_llm_provider_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_gemini_llm_provider_policy`
+== anypoint_api_policy_gemini_llm_provider_policy
 
 Use the `anypoint_api_policy_gemini_llm_provider_policy` resource to configure Google Gemini as the LLM provider for an Anypoint API instance.
 
@@ -4470,7 +4470,7 @@ resource "anypoint_api_policy_gemini_llm_provider_policy" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `api_key` - (Required) API key for the Gemini LLM provider.
 * `model_mapper` - (Dynamic) Array of model name mappings.
@@ -4550,7 +4550,7 @@ terraform apply
 terraform import anypoint_api_policy_gemini_llm_provider_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_gemini_transcoding_policy`
+== anypoint_api_policy_gemini_transcoding_policy
 
 Use the `anypoint_api_policy_gemini_transcoding_policy` resource to transcode requests and responses between the OpenAI API format and the Google Gemini API format on an Anypoint API instance.
 
@@ -4667,7 +4667,7 @@ terraform apply
 terraform import anypoint_api_policy_gemini_transcoding_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_llm_gw_core_policy`
+== anypoint_api_policy_llm_gw_core_policy
 
 Use the `anypoint_api_policy_llm_gw_core_policy` resource to route LLM requests to the correct provider backend based on a vendor header on an Anypoint API instance.
 
@@ -4720,7 +4720,7 @@ resource "anypoint_api_policy_llm_gw_core_policy" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `header_name` - (Required) Name of the header used for vendor routing.
 * `vendor_header_mapping` - (Required, Dynamic) Array mapping vendor names to header values.
@@ -4799,7 +4799,7 @@ terraform apply
 terraform import anypoint_api_policy_llm_gw_core_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_llm_proxy_core`
+== anypoint_api_policy_llm_proxy_core
 
 Use the `anypoint_api_policy_llm_proxy_core` resource to enable core LLM proxy functionality on an Anypoint API instance.
 
@@ -4918,7 +4918,7 @@ terraform apply
 terraform import anypoint_api_policy_llm_proxy_core.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_llm_proxy_core_policy`
+== anypoint_api_policy_llm_proxy_core_policy
 
 Use the `anypoint_api_policy_llm_proxy_core_policy` resource to route LLM proxy requests to the correct provider backend based on a vendor header on an Anypoint API instance.
 
@@ -4971,7 +4971,7 @@ resource "anypoint_api_policy_llm_proxy_core_policy" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `header_name` - (Required) Name of the header used for vendor routing.
 * `vendor_header_mapping` - (Required, Dynamic) Array mapping vendor names to header values.
@@ -5050,7 +5050,7 @@ terraform apply
 terraform import anypoint_api_policy_llm_proxy_core_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_mcp_access_control`
+== anypoint_api_policy_mcp_access_control
 
 Use the `anypoint_api_policy_mcp_access_control` resource to define access control rules for MCP tools on an Anypoint API instance.
 
@@ -5103,7 +5103,7 @@ resource "anypoint_api_policy_mcp_access_control" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `rules` - (Required, Dynamic) Array of access control rules.
 * `auth_type` - Authentication type (for example, `bearer`, `api_key`).
@@ -5182,7 +5182,7 @@ terraform apply
 terraform import anypoint_api_policy_mcp_access_control.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_mcp_global_access_policy`
+== anypoint_api_policy_mcp_global_access_policy
 
 Use the `anypoint_api_policy_mcp_global_access_policy` resource to define global access rules for all MCP tools on an Anypoint API instance.
 
@@ -5233,7 +5233,7 @@ resource "anypoint_api_policy_mcp_global_access_policy" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `rules` - (Required, Dynamic) Array of access control rules.
 
@@ -5311,7 +5311,7 @@ terraform apply
 terraform import anypoint_api_policy_mcp_global_access_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_mcp_pii_detector`
+== anypoint_api_policy_mcp_pii_detector
 
 Use the `anypoint_api_policy_mcp_pii_detector` resource to detect personally identifiable information (PII) in MCP requests and responses on an Anypoint API instance.
 
@@ -5358,7 +5358,7 @@ resource "anypoint_api_policy_mcp_pii_detector" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `entities` - (Required, Dynamic) PII entity types to detect (for example, `EMAIL`, `PHONE_NUMBER`, `CREDIT_CARD`).
 
@@ -5436,7 +5436,7 @@ terraform apply
 terraform import anypoint_api_policy_mcp_pii_detector.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_mcp_schema_validation`
+== anypoint_api_policy_mcp_schema_validation
 
 Use the `anypoint_api_policy_mcp_schema_validation` resource to validate MCP tool input and output against their declared schemas on an Anypoint API instance.
 
@@ -5483,7 +5483,7 @@ resource "anypoint_api_policy_mcp_schema_validation" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `validate_tool_schema` - Whether to validate MCP tool input/output against schema.
 
@@ -5561,7 +5561,7 @@ terraform apply
 terraform import anypoint_api_policy_mcp_schema_validation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_mcp_support`
+== anypoint_api_policy_mcp_support
 
 Use the `anypoint_api_policy_mcp_support` resource to enable Model Context Protocol (MCP) support on an Anypoint API instance.
 
@@ -5680,7 +5680,7 @@ terraform apply
 terraform import anypoint_api_policy_mcp_support.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_mcp_tool_mapping`
+== anypoint_api_policy_mcp_tool_mapping
 
 Use the `anypoint_api_policy_mcp_tool_mapping` resource to remap MCP tool names from a source name to a target name on an Anypoint API instance.
 
@@ -5733,7 +5733,7 @@ resource "anypoint_api_policy_mcp_tool_mapping" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `tool_mappings` - (Required, Dynamic) Array of tool name mappings from source to target.
 * `log_mappings` - Whether to log tool mapping operations.
@@ -5812,7 +5812,7 @@ terraform apply
 terraform import anypoint_api_policy_mcp_tool_mapping.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_mcp_transcoding_router`
+== anypoint_api_policy_mcp_transcoding_router
 
 Use the `anypoint_api_policy_mcp_transcoding_router` resource to route and transcode MCP requests to backend services on an Anypoint API instance.
 
@@ -5865,7 +5865,7 @@ resource "anypoint_api_policy_mcp_transcoding_router" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `routes` - (Required, Dynamic) Array of routing rules mapping tools to backends.
 * `transcoding_path` - Base path for MCP transcoding requests.
@@ -5944,7 +5944,7 @@ terraform apply
 terraform import anypoint_api_policy_mcp_transcoding_router.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_message_logging`
+== anypoint_api_policy_message_logging
 
 Use the `anypoint_api_policy_message_logging` resource to log request and response messages on an Anypoint API instance.
 
@@ -6002,7 +6002,7 @@ resource "anypoint_api_policy_message_logging" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `logging_configuration` - (Required, Dynamic) Array of logging rule objects. Each element must use the `item_name` + `item_data` wrapper — the platform rejects flat field structures with HTTP 400.
 
@@ -6099,7 +6099,7 @@ terraform apply
 terraform import anypoint_api_policy_message_logging.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_message_logging_outbound`
+== anypoint_api_policy_message_logging_outbound
 
 Use the `anypoint_api_policy_message_logging_outbound` resource to log outbound responses from upstream services on an Anypoint API instance.
 
@@ -6155,7 +6155,7 @@ resource "anypoint_api_policy_message_logging_outbound" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `logging_configuration` - (Required, Dynamic) Array of logging rule objects. Each element must use the `item_name` + `item_data` wrapper — the platform rejects flat field structures with HTTP 400.
 
@@ -6252,7 +6252,7 @@ terraform apply
 terraform import anypoint_api_policy_message_logging_outbound.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_model_based_routing`
+== anypoint_api_policy_model_based_routing
 
 Use the `anypoint_api_policy_model_based_routing` resource to route LLM requests to the appropriate upstream based on the requested model on an Anypoint API instance.
 
@@ -6304,7 +6304,7 @@ resource "anypoint_api_policy_model_based_routing" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `supported_vendors` - (Required, Dynamic) Array of supported LLM vendor configurations.
 * `fallback` - (Dynamic) Fallback vendor configuration object.
@@ -6383,7 +6383,7 @@ terraform apply
 terraform import anypoint_api_policy_model_based_routing.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_agent_connection_telemetry`
+== anypoint_api_policy_agent_connection_telemetry
 
 Use the `anypoint_api_policy_agent_connection_telemetry` resource to collect telemetry data from agent connections on an Anypoint API instance.
 
@@ -6430,7 +6430,7 @@ resource "anypoint_api_policy_agent_connection_telemetry" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `source_agent_id` - Identifier for the source agent connection.
 
@@ -6508,7 +6508,7 @@ terraform apply
 terraform import anypoint_api_policy_agent_connection_telemetry.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_native_aws_lambda`
+== anypoint_api_policy_native_aws_lambda
 
 Use the `anypoint_api_policy_native_aws_lambda` resource to invoke an AWS Lambda function natively from an Anypoint API instance.
 
@@ -6560,7 +6560,7 @@ resource "anypoint_api_policy_native_aws_lambda" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `arn` - (Required) The ARN of the AWS Lambda function.
 * `payload_passthrough` - (Required) Whether to pass the request payload directly to Lambda.
@@ -6642,7 +6642,7 @@ terraform apply
 terraform import anypoint_api_policy_native_aws_lambda.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_native_ext_authz`
+== anypoint_api_policy_native_ext_authz
 
 Use the `anypoint_api_policy_native_ext_authz` resource to delegate authorization decisions to an external service via gRPC or HTTP on an Anypoint API instance.
 
@@ -6691,7 +6691,7 @@ resource "anypoint_api_policy_native_ext_authz" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `uri` - (Required) The URI of the external authorization service.
 * `server_type` - (Required) The server type (for example, `grpc`, `http`).
@@ -6780,7 +6780,7 @@ terraform apply
 terraform import anypoint_api_policy_native_ext_authz.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_native_ext_proc`
+== anypoint_api_policy_native_ext_proc
 
 Use the `anypoint_api_policy_native_ext_proc` resource to stream request and response messages to an external gRPC processing service on an Anypoint API instance.
 
@@ -6831,7 +6831,7 @@ resource "anypoint_api_policy_native_ext_proc" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `uri` - (Required) The URI of the external processing service.
 * `allow_mode_override` - Whether to allow the external processor to override the processing mode.
@@ -6919,7 +6919,7 @@ terraform apply
 terraform import anypoint_api_policy_native_ext_proc.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_oauth2_token_introspection`
+== anypoint_api_policy_oauth2_token_introspection
 
 Use the `anypoint_api_policy_oauth2_token_introspection` resource to validate OAuth 2.0 tokens by introspecting them against an authorization server on an Anypoint API instance.
 
@@ -6970,7 +6970,7 @@ resource "anypoint_api_policy_oauth2_token_introspection" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `introspection_url` - (Required) URL of the OAuth 2.0 token introspection endpoint.
 * `authorization_value` - (Required) Authorization header value for the introspection request.
@@ -7056,7 +7056,7 @@ terraform apply
 terraform import anypoint_api_policy_oauth2_token_introspection.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_openai_transcoding_policy`
+== anypoint_api_policy_openai_transcoding_policy
 
 Use the `anypoint_api_policy_openai_transcoding_policy` resource to configure OpenAI as the LLM provider for an Anypoint API instance, handling request and response transcoding.
 
@@ -7102,7 +7102,7 @@ resource "anypoint_api_policy_openai_transcoding_policy" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `api_key` - (Required) API key for the OpenAI LLM provider.
 * `model_mapper` - (Dynamic) Array of model name mappings.
@@ -7182,7 +7182,7 @@ terraform apply
 terraform import anypoint_api_policy_openai_transcoding_policy.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_semantic_prompt_guard_policy_openai`
+== anypoint_api_policy_semantic_prompt_guard_policy_openai
 
 Use the `anypoint_api_policy_semantic_prompt_guard_policy_openai` resource to block prompts that semantically match denied topics using OpenAI embeddings on an Anypoint API instance.
 
@@ -7238,7 +7238,7 @@ resource "anypoint_api_policy_semantic_prompt_guard_policy_openai" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `deny_topics` - (Required, Dynamic) Array of topics to deny in prompt guard evaluation.
 * `openai_api_key` - (Required) API key for the OpenAI service.
@@ -7321,7 +7321,7 @@ terraform apply
 terraform import anypoint_api_policy_semantic_prompt_guard_policy_openai.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_semantic_routing_policy_huggingface`
+== anypoint_api_policy_semantic_routing_policy_huggingface
 
 Use the `anypoint_api_policy_semantic_routing_policy_huggingface` resource to route requests to different upstreams based on semantic similarity using HuggingFace embeddings on an Anypoint API instance.
 
@@ -7376,7 +7376,7 @@ resource "anypoint_api_policy_semantic_routing_policy_huggingface" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `huggingface_api_key` - (Required) API key for the HuggingFace service.
 * `huggingface_url` - (Required) URL of the HuggingFace inference API.
@@ -7459,7 +7459,7 @@ terraform apply
 terraform import anypoint_api_policy_semantic_routing_policy_huggingface.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_rate_limiting`
+== anypoint_api_policy_rate_limiting
 
 Use the `anypoint_api_policy_rate_limiting` resource to limit the number of requests an API instance accepts within a configurable time window.
 
@@ -7513,7 +7513,7 @@ resource "anypoint_api_policy_rate_limiting" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `rate_limits` - (Required, Dynamic) Array of rate limit rules with `maximum_requests` and `time_period_in_milliseconds`.
 * `key_selector` - Expression to extract the rate limit key from the request.
@@ -7594,7 +7594,7 @@ terraform apply
 terraform import anypoint_api_policy_rate_limiting.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_rate_limiting_sla_based`
+== anypoint_api_policy_rate_limiting_sla_based
 
 Use the `anypoint_api_policy_rate_limiting_sla_based` resource to enforce rate limits based on client SLA tiers on an Anypoint API instance.
 
@@ -7644,7 +7644,7 @@ resource "anypoint_api_policy_rate_limiting_sla_based" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `client_id_expression` - DataWeave expression to extract the client ID from the request.
 * `client_secret_expression` - DataWeave expression to extract the client secret from the request.
@@ -7725,7 +7725,7 @@ terraform apply
 terraform import anypoint_api_policy_rate_limiting_sla_based.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_response_timeout`
+== anypoint_api_policy_response_timeout
 
 Use the `anypoint_api_policy_response_timeout` resource to enforce a maximum response time on upstream requests from an Anypoint API instance.
 
@@ -7772,7 +7772,7 @@ resource "anypoint_api_policy_response_timeout" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `timeout` - (Required) Response timeout in milliseconds.
 
@@ -7850,7 +7850,7 @@ terraform apply
 terraform import anypoint_api_policy_response_timeout.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_script_evaluation_transformation`
+== anypoint_api_policy_script_evaluation_transformation
 
 Use the `anypoint_api_policy_script_evaluation_transformation` resource to evaluate and transform request or response payloads using a DataWeave script on an Anypoint API instance.
 
@@ -7899,7 +7899,7 @@ resource "anypoint_api_policy_script_evaluation_transformation" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `script` - (Required) The DataWeave transformation script.
 * `request_flow` - Which flow to apply the transformation to (`request` or `response`).
@@ -7979,7 +7979,7 @@ terraform apply
 terraform import anypoint_api_policy_script_evaluation_transformation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_sse_logging`
+== anypoint_api_policy_sse_logging
 
 Use the `anypoint_api_policy_sse_logging` resource to log Server-Sent Events (SSE) traffic on an Anypoint API instance.
 
@@ -8031,7 +8031,7 @@ resource "anypoint_api_policy_sse_logging" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `logs` - (Required, Dynamic) Array of log entry configurations.
 
@@ -8109,7 +8109,7 @@ terraform apply
 terraform import anypoint_api_policy_sse_logging.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_spec_validation`
+== anypoint_api_policy_spec_validation
 
 Use the `anypoint_api_policy_spec_validation` resource to validate incoming requests against the API specification on an Anypoint API instance.
 
@@ -8157,7 +8157,7 @@ resource "anypoint_api_policy_spec_validation" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `block_operation` - Whether to block operations not defined in the API spec.
 * `strict_params_validation` - Whether to strictly validate query and header parameters.
@@ -8236,7 +8236,7 @@ terraform apply
 terraform import anypoint_api_policy_spec_validation.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_spike_control`
+== anypoint_api_policy_spike_control
 
 Use the `anypoint_api_policy_spike_control` resource to queue and throttle traffic spikes on an Anypoint API instance, delaying excess requests instead of rejecting them immediately.
 
@@ -8288,7 +8288,7 @@ resource "anypoint_api_policy_spike_control" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `maximum_requests` - (Required) Maximum number of requests allowed in the time period.
 * `time_period_in_milliseconds` - (Required) The time period in milliseconds for the spike control window.
@@ -8371,7 +8371,7 @@ terraform apply
 terraform import anypoint_api_policy_spike_control.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_stream_idle_timeout`
+== anypoint_api_policy_stream_idle_timeout
 
 Use the `anypoint_api_policy_stream_idle_timeout` resource to close idle SSE or streaming connections after a configurable period on an Anypoint API instance.
 
@@ -8418,7 +8418,7 @@ resource "anypoint_api_policy_stream_idle_timeout" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `timeout` - (Required) Stream idle timeout in milliseconds.
 
@@ -8496,7 +8496,7 @@ terraform apply
 terraform import anypoint_api_policy_stream_idle_timeout.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_tracing`
+== anypoint_api_policy_tracing
 
 Use the `anypoint_api_policy_tracing` resource to instrument distributed tracing on an Anypoint API instance.
 
@@ -8547,7 +8547,7 @@ resource "anypoint_api_policy_tracing" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `span_name` - Custom name for the tracing span.
 * `sampling` - (Dynamic) Tracing sampling configuration object.
@@ -8627,7 +8627,7 @@ terraform apply
 terraform import anypoint_api_policy_tracing.imported <organization_id>/<environment_id>/<api_instance_id>/<policy_id>
 ----
 
-== `anypoint_api_policy_xml_threat_protection`
+== anypoint_api_policy_xml_threat_protection
 
 Use the `anypoint_api_policy_xml_threat_protection` resource to protect an Anypoint API instance against malicious XML payloads by enforcing structural limits.
 
@@ -8684,7 +8684,7 @@ resource "anypoint_api_policy_xml_threat_protection" "example" {
 * `id` - The policy ID.
 * `policy_template_id` - Policy template ID assigned by the platform.
 
-=== Nested Schema for `configuration`
+=== Nested Schema for configuration
 
 * `max_node_depth` - Maximum XML node nesting depth.
 * `max_attribute_count_per_element` - Maximum number of attributes per XML element.
