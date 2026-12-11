@@ -2,7 +2,7 @@
 
 Use Managed Omni Gateway resources to manage gateway instances and retrieve gateway details in Anypoint Platform.
 
-== `anypoint_managed_omni_gateway`
+== anypoint_managed_omni_gateway
 
 Use the `anypoint_managed_omni_gateway` resource to manage a CloudHub 2.0 Managed Omni Gateway instance in Anypoint Platform. The gateway can be deployed to a dedicated private space or a shared space.
 
@@ -76,24 +76,24 @@ resource "anypoint_managed_omni_gateway" "example" {
 * `id` - The unique identifier of the managed Omni Gateway.
 * `status` - The current status of the managed Omni Gateway.
 
-=== Nested Schema for `ingress`
+=== Nested Schema for ingress
 
 * `public_url` - The public URL for the gateway ingress. Auto-derived from the target domain when empty.
 * `internal_url` - The internal URL for the gateway ingress. Auto-derived from the target domain when empty.
 * `forward_ssl_session` - Whether to forward SSL sessions to upstream services. Defaults to `true`.
 * `last_mile_security` - Whether to enable last-mile security (TLS between gateway and upstream). Defaults to `true`.
 
-=== Nested Schema for `properties`
+=== Nested Schema for properties
 
 * `upstream_response_timeout` - Timeout in seconds for upstream service responses. Defaults to `15`.
 * `connection_idle_timeout` - Timeout in seconds for idle connections. Defaults to `60`.
 
-=== Nested Schema for `logging`
+=== Nested Schema for logging
 
 * `level` - The log level. Valid values: `debug`, `info`, `warn`, `error`. Defaults to `info`.
 * `forward_logs` - Whether to forward logs to Anypoint Monitoring. Defaults to `true`.
 
-=== Nested Schema for `tracing`
+=== Nested Schema for tracing
 
 * `enabled` - Whether distributed tracing is enabled. Defaults to `false`.
 
@@ -160,7 +160,7 @@ terraform import anypoint_managed_omni_gateway.imported <environment_id>/<gatewa
 terraform import anypoint_managed_omni_gateway.imported <organization_id>/<environment_id>/<gateway_id>
 ----
 
-== `anypoint_managed_omni_gateway` Data Source
+== anypoint_managed_omni_gateway Data Source
 
 Use the `anypoint_managed_omni_gateway` data source to read the full details of a single managed Omni Gateway instance by ID.
 
@@ -203,13 +203,13 @@ output "gateway_public_url" {
 * `api_limit` - The maximum number of API instances this gateway can host.
 * `date_created` - Timestamp when the gateway was created.
 * `last_updated` - Timestamp when the gateway was last updated.
-* `ingress` - (Object) Ingress configuration. See xref:nested-schema-for-ingress-ds[Nested Schema for `ingress`].
-* `properties` - (Object) Runtime properties. See xref:nested-schema-for-properties-ds[Nested Schema for `properties`].
-* `logging` - (Object) Logging configuration. See xref:nested-schema-for-logging-ds[Nested Schema for `logging`].
-* `port_configuration` - (Object) Port configuration. See xref:nested-schema-for-port-configuration-ds[Nested Schema for `port_configuration`].
+* `ingress` - (Object) Ingress configuration. See <<nested-schema-for-ingress-ds>>.
+* `properties` - (Object) Runtime properties. See <<nested-schema-for-properties-ds>>.
+* `logging` - (Object) Logging configuration. See <<nested-schema-for-logging-ds>>.
+* `port_configuration` - (Object) Port configuration. See <<nested-schema-for-port-configuration-ds>>.
 
 [#nested-schema-for-ingress-ds]
-=== Nested Schema for `ingress`
+=== Nested Schema for ingress
 
 * `public_url` - The public URL for the gateway.
 * `internal_urls` - (List of String) Internal URLs for the gateway.
@@ -217,19 +217,19 @@ output "gateway_public_url" {
 * `last_mile_security` - Whether last-mile security is enabled.
 
 [#nested-schema-for-properties-ds]
-=== Nested Schema for `properties`
+=== Nested Schema for properties
 
 * `upstream_response_timeout` - Timeout in seconds for upstream responses.
 * `connection_idle_timeout` - Timeout in seconds for idle connections.
 
 [#nested-schema-for-logging-ds]
-=== Nested Schema for `logging`
+=== Nested Schema for logging
 
 * `level` - The log level.
 * `forward_logs` - Whether log forwarding is enabled.
 
 [#nested-schema-for-port-configuration-ds]
-=== Nested Schema for `port_configuration`
+=== Nested Schema for port_configuration
 
 * `ingress` - (Object) Ingress port configuration.
 ** `port` - The port number.
@@ -238,7 +238,7 @@ output "gateway_public_url" {
 ** `port` - The port number.
 ** `protocol` - The protocol (for example, `TCP`).
 
-== `anypoint_managed_omni_gateways` Data Source
+== anypoint_managed_omni_gateways Data Source
 
 Use the `anypoint_managed_omni_gateways` data source to list all managed Omni Gateway instances in an environment.
 
@@ -267,10 +267,10 @@ output "gateway_names" {
 === Read-Only Attributes
 
 * `id` - Composite identifier `<organization_id>/<environment_id>`.
-* `gateways` - (List of Object) The list of managed Omni Gateway instances. See xref:nested-schema-for-gateways-plural[Nested Schema for `gateways`].
+* `gateways` - (List of Object) The list of managed Omni Gateway instances. See <<nested-schema-for-gateways-plural>>.
 
 [#nested-schema-for-gateways-plural]
-=== Nested Schema for `gateways`
+=== Nested Schema for gateways
 
 * `id` - The gateway ID.
 * `name` - The name of the gateway.

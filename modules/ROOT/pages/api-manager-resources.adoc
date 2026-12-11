@@ -2,7 +2,7 @@
 
 Use API Manager resources to manage APIs and API configuration in API Manager.
 
-== `anypoint_api_instance`
+== anypoint_api_instance
 
 Use the `anypoint_api_instance` resource to create and manage API instances in Anypoint API Manager.
 
@@ -94,7 +94,7 @@ resource "anypoint_api_instance" "weighted_routing" {
 }
 ----
 [[migrating-from-upstream-uri]]
-=== Migrating from `upstream_uri`
+=== Migrating from upstream_uri
 
 If you are using the deprecated `upstream_uri` field, replace it with an equivalent single-upstream `routing` block:
 
@@ -135,7 +135,7 @@ Removing a route doesn't remove its upstreams from the backend catalog — they 
 === Required Arguments
 
 * `environment_id` - (Required) The environment ID where the API instance is created.
-* `spec` - (Required) The Exchange asset specification backing this API instance. See xref:nested-schema-for-spec[Nested Schema for `spec`].
+* `spec` - (Required) The Exchange asset specification backing this API instance. See <<nested-schema-for-spec>>.
 
 === Optional Arguments
 
@@ -147,19 +147,19 @@ Removing a route doesn't remove its upstreams from the backend catalog — they 
 * `consumer_endpoint` - Consumer-facing endpoint URI (the public URL clients use to reach the API).
 * `upstream_uri` - *(Deprecated)* Shorthand for a single-upstream routing configuration. Will be removed in the next major version. Use `routing` instead.
 * `gateway_id` - The Omni Gateway UUID. When provided, the deployment block is auto-populated by fetching gateway details (`target_id`, `target_name`, `gateway_version`) from the Gateway Manager API. Mutually exclusive with a full `deployment` block.
-* `endpoint` - Endpoint and proxy configuration for the API instance. See xref:nested-schema-for-endpoint[Nested Schema for `endpoint`].
-* `deployment` - Deployment target configuration. Auto-populated when `gateway_id` is set. See xref:nested-schema-for-deployment[Nested Schema for `deployment`].
-* `routing` - (Block List) Routing rules with weighted upstream backends. Mutually exclusive with `upstream_uri`. See xref:nested-schema-for-routing[Nested Schema for `routing`].
+* `endpoint` - Endpoint and proxy configuration for the API instance. See <<nested-schema-for-endpoint>>.
+* `deployment` - Deployment target configuration. Auto-populated when `gateway_id` is set. See <<nested-schema-for-deployment>>.
+* `routing` - (Block List) Routing rules with weighted upstream backends. Mutually exclusive with `upstream_uri`. See <<nested-schema-for-routing>>.
 
 [[nested-schema-for-spec]]
-=== Nested Schema for `spec`
+=== Nested Schema for spec
 
 * `asset_id` - (Required) The Exchange asset ID.
 * `group_id` - (Required) The Exchange group (organization) ID.
 * `version` - (Required) The asset version.
 
 [[nested-schema-for-endpoint]]
-=== Nested Schema for `endpoint`
+=== Nested Schema for endpoint
 
 * `deployment_type` - Deployment type. Valid values: `HY` (hybrid), `CH` (CloudHub), `CH2`, `RF` (Runtime Fabric). Defaults to `HY`.
 * `type` - Endpoint protocol type. Valid values: `http`, `rest`, `raml`. Defaults to `http`.
@@ -167,7 +167,7 @@ Removing a route doesn't remove its upstreams from the backend catalog — they 
 * `response_timeout` - Response timeout in milliseconds.
 
 [[nested-schema-for-deployment]]
-=== Nested Schema for `deployment`
+=== Nested Schema for deployment
 
 * `environment_id` - The environment ID for deployment (usually matches the top-level `environment_id`).
 * `type` - Deployment type. Valid values: `HY`, `CH`, `RF`. Defaults to `HY`.
@@ -178,14 +178,14 @@ Removing a route doesn't remove its upstreams from the backend catalog — they 
 * `gateway_version` - The Omni Gateway runtime version.
 
 [[nested-schema-for-routing]]
-=== Nested Schema for `routing`
+=== Nested Schema for routing
 
-* `upstreams` - (Required, Block List) Weighted upstream backends for this route. See xref:nested-schema-for-routing-upstreams[Nested Schema for `routing.upstreams`].
+* `upstreams` - (Required, Block List) Weighted upstream backends for this route. See <<nested-schema-for-routing-upstreams>>.
 * `label` - A label for this route.
-* `rules` - (Block) Match conditions for this route. See xref:nested-schema-for-routing-rules[Nested Schema for `routing.rules`].
+* `rules` - (Block) Match conditions for this route. See <<nested-schema-for-routing-rules>>.
 
 [[nested-schema-for-routing-rules]]
-=== Nested Schema for `routing.rules`
+=== Nested Schema for routing.rules
 
 * `methods` - Pipe-separated HTTP methods (for example, `GET`, `POST|PUT`).
 * `path` - URL path pattern to match (for example, `/api/*`).
@@ -193,7 +193,7 @@ Removing a route doesn't remove its upstreams from the backend catalog — they 
 * `headers` - (Map) Header key-value pairs to match.
 
 [[nested-schema-for-routing-upstreams]]
-=== Nested Schema for `routing.upstreams`
+=== Nested Schema for routing.upstreams
 
 * `uri` - (Required) The upstream backend URI.
 * `weight` - Traffic weight percentage (0–100). Weights across upstreams should sum to 100. Defaults to `100`.
@@ -278,7 +278,7 @@ terraform import anypoint_api_instance.imported <organization_id>/<environment_i
 ----
 
 
-== `anypoint_api_instance_sla_tier`
+== anypoint_api_instance_sla_tier
 
 Use the `anypoint_api_instance_sla_tier` resource to define rate-limited access tiers for an API instance in Anypoint API Manager.
 
@@ -321,7 +321,7 @@ resource "anypoint_api_instance_sla_tier" "gold" {
 * `environment_id` - Environment ID where the API instance lives.
 * `api_instance_id` - Numeric ID of the API instance.
 * `name` - Name of the SLA tier.
-* `limits` - (Block List) Rate limits for this SLA tier. See xref:nested-schema-for-limits[Nested Schema for `limits`].
+* `limits` - (Block List) Rate limits for this SLA tier. See <<nested-schema-for-limits>>.
 
 === Optional Arguments
 
@@ -331,7 +331,7 @@ resource "anypoint_api_instance_sla_tier" "gold" {
 * `status` - Status of the SLA tier. Valid values: `ACTIVE`, `INACTIVE`.
 
 [[nested-schema-for-limits]]
-=== Nested Schema for `limits`
+=== Nested Schema for limits
 
 * `time_period_in_milliseconds` - (Required) Time period for the rate limit in milliseconds.
 * `maximum_requests` - (Required) Maximum number of requests allowed in the time period.
@@ -388,7 +388,7 @@ terraform apply
 terraform import anypoint_api_instance_sla_tier.imported <organization_id>/<environment_id>/<api_instance_id>/<tier_name>
 ----
 
-== `anypoint_api_policy`
+== anypoint_api_policy
 
 Use the `anypoint_api_policy` resource to apply a policy to an API instance in Anypoint API Manager.
 
@@ -401,7 +401,7 @@ Set `policy_type` for known policies — the provider auto-resolves `group_id`, 
 
 === Example Usage
 
-==== Using `policy_type` for a known policy
+==== Using policy_type for a known policy
 
 [source,hcl]
 ----
@@ -428,7 +428,7 @@ resource "anypoint_api_policy" "rate_limit" {
 }
 ----
 
-==== Using explicit `group_id`, `asset_id`, `asset_version` for a custom policy
+==== Using explicit group_id, asset_id, asset_version for a custom policy
 
 [source,hcl]
 ----
@@ -465,7 +465,7 @@ resource "anypoint_api_policy" "custom" {
 * `label` - A human-readable label for this policy instance.
 * `order` - Execution order of the policy. Lower numbers execute first.
 * `disabled` - Whether the policy is disabled. Defaults to `false`.
-* `pointcut_data` - Pointcut definition as a JSON string. Restricts the policy to specific resources (methods and/or URIs). When `null`, the policy applies to all resources. Use `jsonencode()` to set this. See xref:pointcut-data[Pointcut Data].
+* `pointcut_data` - Pointcut definition as a JSON string. Restricts the policy to specific resources (methods and/or URIs). When `null`, the policy applies to all resources. Use `jsonencode()` to set this. See <<pointcut-data>>.
 
 === Read-Only Attributes
 
